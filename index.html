@@ -1,169 +1,138 @@
 <!doctype html>
 <html lang="ru">
-<head><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Личный кабинет · Галерея Fulgur</title>
-<link rel="icon" href="assets/logo.svg">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Макеты личного кабинета · Fulgur</title>
+<link rel="icon" href="assets/logo-light.svg">
 <style>
-@font-face{font-family:Montserrat;font-weight:100 900;src:url(assets/montserrat-latin-variable.woff2)}
-@font-face{font-family:Montserrat;font-weight:100 900;src:url(assets/montserrat-cyrillic-variable.woff2);unicode-range:U+0400-052F,U+2116}
+@font-face{font-family:Montserrat;font-weight:100 900;font-display:swap;src:url(assets/montserrat-latin-variable.woff2)}
+@font-face{font-family:Montserrat;font-weight:100 900;font-display:swap;src:url(assets/montserrat-cyrillic-variable.woff2);unicode-range:U+0400-052F,U+2116}
 :root{
-  color-scheme:dark;
-  --ink:#f6f9ff;
-  --muted:#aec4df;
-  --panel:#102b4b;
-  --navy:#081a31;
-  --border:#ffffff25;
-  --gold:#ffb240;
-  --gutter:clamp(16px,4vw,86px);
-  font:500 14px/1.45 Montserrat,Arial,sans-serif;
-  background:var(--navy);
-  color:var(--ink);
+  --blue:#103965;--ink:#152e4e;--muted:#556b83;--gold:#ffac1d;--stroke:#dbe4ed;
+  color:var(--ink);background:#f6f8fa;font:500 14px/1.5 Montserrat,Arial,sans-serif;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body,h1,h2,p{margin:0}
-body{background:radial-gradient(ellipse 75vw 490px at 12% 0,#13437780,transparent),linear-gradient(#0a2242,transparent 860px)}
+body{background:url(assets/site-top-pattern-1-light-1600.webp) top center/100% 490px no-repeat}
 body:has(dialog[open]){overflow:hidden}
-button,select,a,summary{font:inherit;color:inherit;cursor:pointer;text-decoration:none}
-button,select,summary,.button{
+button,select,a{font:inherit;color:inherit;cursor:pointer;text-decoration:none}
+button,select,.button{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  border:1px solid var(--border);border-radius:11px;background:#ffffff06;
-  padding:0 15px;min-height:44px;font-weight:650;font-size:13px;
+  border:1px solid var(--stroke);border-radius:12px;background:white;
+  padding:0 16px;min-height:44px;font-weight:650;font-size:13px;
 }
-button,summary,.button{transition:background .15s,border-color .15s;white-space:nowrap}
-:focus-visible{outline:3px solid #78cafc;outline-offset:3px}
-button:hover,select:hover,summary:hover,.button:hover{background-color:#ffffff12;border-color:#ffffff68}
+button,.button{transition:background .15s,border-color .15s;white-space:nowrap}
+:focus-visible{outline:3px solid #53aff4;outline-offset:3px}
+button:hover,select:hover,.button:hover{background:#edf5fc;border-color:#acc3d8}
 button:disabled{opacity:.42;cursor:default}
-button[aria-pressed=true],.primary,.primary:hover{color:#10213c;background:var(--gold);border-color:var(--gold)}
-select{max-width:100%;min-width:0;background-color:#102c4d}
+.primary{color:#172938;background:var(--gold);border-color:transparent;font-weight:720}
+.primary:hover{background:#ffc04b;border-color:transparent}
+select{max-width:100%;min-width:0}
 svg{width:18px;height:18px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.wrap{width:min(100% - var(--gutter)*2,1760px);margin-inline:auto}
-.bar{display:flex;align-items:center;gap:10px}
+.wrap{width:min(100% - clamp(40px,10vw,170px),1380px);margin-inline:auto}
+.bar{display:flex;align-items:center;gap:12px}
 .spacer{flex:1}
 .dim{color:var(--muted)}
-header{border-bottom:1px solid var(--border);background:#071d3888}
-header .wrap{min-height:76px}
-header img{width:108px;margin-left:-15px}
-header small{font-size:13px;font-weight:600;border-left:1px solid #fff4;padding-left:18px}
-details{position:relative}
-summary{list-style:none;background:transparent;border-color:transparent}
-summary::-webkit-details-marker{display:none}
-details[open] summary{color:var(--gold)}
-details nav{
-  position:absolute;z-index:4;right:0;top:calc(100% + 6px);
-  background:var(--panel);box-shadow:0 18px 70px #020e2699;
-  padding:7px;min-width:232px;border-radius:16px;border:1px solid var(--border)
-}
-nav a{display:block;padding:13px;border-radius:10px;font-size:13px;font-weight:600}
-nav a:hover{background:#ffffff18}
-.intro{padding:42px 0 30px}
-h1{font-size:clamp(30px,3vw,49px);letter-spacing:-.043em;font-weight:750;line-height:1.13}
-.intro p{font-size:15px;margin-top:12px}
-.filters{position:sticky;top:0;background:#091f3cf5;border-block:1px solid var(--border);z-index:2}
-.filters .wrap{padding:12px 0}
-.filters select{max-width:230px;flex-shrink:1}
+header{color:white}
+header .bar:first-child{min-height:82px}
+header img{width:128px;margin-left:-14px}
+header small{font-size:13px;font-weight:600;border-left:1px solid #fff5;padding-left:18px}
+header a{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:620;min-height:44px}
+header a:hover{text-decoration:underline;text-underline-offset:5px}
+.intro{padding:9px 0 30px;justify-content:space-between}
+h1{font-size:clamp(29px,3vw,39px);letter-spacing:-.035em;font-weight:720;line-height:1.18}
+.intro p{font-size:14px;margin-top:8px;max-width:750px;color:#ecf4ff}
+.filters{display:flex;align-items:center;gap:12px;background:white;box-shadow:0 4px 20px #0f375f10;border-radius:17px;padding:8px 18px 8px 8px;margin-bottom:22px}
 #groups{gap:4px}
-#groups button{border:0;background:none;color:var(--muted)}
-#groups button:hover{background:#ffffff0b}
-#groups button[aria-pressed=true]{color:var(--gold);background:#ffb2401a}
+#groups button{border:0;color:var(--muted);gap:8px}
+#groups button[aria-pressed=true]{color:#60390a;background:#fff0d6}
 .count{font-size:11px;font-variant-numeric:tabular-nums;opacity:.85}
-#reset{padding:0 12px}
-#results{font-size:13px;min-height:60px}
-#results output{font-weight:700;color:var(--ink)}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;padding-bottom:146px;align-items:start}
-.cards.phones{grid-template-columns:repeat(auto-fit,minmax(min(100%,274px),1fr))}
-.card{background:var(--panel);border-radius:20px;box-shadow:0 5px 16px #04132766;min-width:0;overflow:hidden;border:1px solid var(--border)}
-.card:has([aria-pressed=true]){outline:2px solid var(--gold);border-color:transparent}
+.hint{font-size:12px;margin-left:auto}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch}
+.card{background:#fff;box-shadow:0 5px 25px #0d345611;min-width:0;border-radius:19px;overflow:hidden;border:1px solid #e8eef5;display:flex;flex-direction:column}
+.card:has([aria-pressed=true]){outline:2px solid #fa9b03}
 .preview{
-  width:100%;display:flex;position:relative;overflow:hidden;border:none;background:#071831;
-  border-radius:0;padding:0;aspect-ratio:3/2;align-items:center;justify-content:center;
+  width:100%;display:flex;position:relative;overflow:hidden;border:none;background:#eef3f8;
+  border-radius:0;padding:0;aspect-ratio:8/5;align-items:center;justify-content:center;cursor:zoom-in;
 }
 .preview img{width:100%;height:100%;object-fit:contain;display:block}
-.preview.phone{background:radial-gradient(ellipse,#245181,#081d37);padding:12px}
-.phones .preview.phone{aspect-ratio:auto;height:clamp(450px,46vw,630px)}
-.preview.phone img{width:auto;max-width:100%;border-radius:8px}
+.preview.phone{background:linear-gradient(115deg,#e3edf8,#f1f5f8);padding:10px}
+.preview.phone img{width:auto;max-width:100%;box-shadow:0 3px 16px #0d34561f}
 .magnify{
-  background:#061630db;color:white;position:absolute;bottom:15px;right:15px;
-  width:44px;height:44px;display:grid;place-items:center;opacity:0;border-radius:12px;transition:opacity .15s
+  background:#0b325ad9;color:white;position:absolute;bottom:15px;right:15px;
+  width:44px;height:44px;display:grid;place-items:center;opacity:0;border-radius:50%;transition:opacity .15s
 }
 .preview:hover .magnify,.preview:focus-visible .magnify{opacity:1}
 .preview:focus-visible{outline-offset:-4px}
-.caption{padding:18px 20px;gap:15px}
-.badge{font-size:15px;font-weight:750;min-width:45px;padding:12px 8px;text-align:center;background:#ffb2401a;color:var(--gold);border-radius:11px}
-.caption h2{font-size:16px;line-height:1.25;font-weight:700;letter-spacing:-.02em}
+.caption{padding:17px 18px;gap:14px;flex:1}
+.badge{font-size:14px;font-weight:740;min-width:40px;padding:9px 5px;text-align:center;background:#fff1dc;color:#905301;border-radius:11px}
+.caption h2{font-size:16px;line-height:1.28;font-weight:690;letter-spacing:-.021em}
 .caption p{font-size:12px;margin-top:4px}
-.caption button{margin-left:auto;flex-shrink:0}
+.caption button{margin-left:auto;flex-shrink:0;color:var(--blue)}
+.caption button[aria-pressed=true]{color:var(--blue);background:#e5f2ff;border-color:#adcae6}
 .caption>div:nth-child(2){min-width:0;overflow-wrap:anywhere}
-.phones .caption{padding:12px;gap:10px}
-.phones .caption h2{font-size:14px}
-.phones .caption button{padding:0 10px;flex-shrink:0}
-.phones .caption button svg{display:none}
-#empty{text-align:center;padding:80px 0}
-#empty button{margin-top:20px}
+footer{padding:34px 0 96px;font-size:13px}
 #tray{
   position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:3;gap:12px;
-  border:1px solid #ffffff44;border-radius:21px;padding:12px;
-  background:#173653;box-shadow:0 6px 55px #031022d9;white-space:nowrap;
+  border:1px solid #d6e0e9;border-radius:20px;padding:11px;
+  background:white;box-shadow:0 4px 42px #041e393b;white-space:nowrap;
 }
-#tray p{padding:0 8px;font-size:13px}
+#tray p{padding:0 8px;font-size:13px;font-weight:650}
 .square{padding:0;min-width:44px}
 dialog{
-  background:#061427;color:inherit;
+  background:#e9eff4;color:inherit;
   width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;
   margin:0;padding:0;border:0;
 }
 dialog[open]{display:flex;flex-direction:column}
-dialog .tools{padding:10px 16px;background:#0e2744;border-bottom:1px solid var(--border)}
-dialog select{width:min(535px,44vw);flex-shrink:1}
+dialog .tools{padding:10px 16px;background:white;border-bottom:1px solid var(--stroke)}
+dialog select{width:min(505px,44vw);flex-shrink:1}
 #stage{flex:1;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);min-height:0;gap:8px;padding:8px}
 .pane{display:flex;flex-direction:column;min-width:0;min-height:0}
 .pane .bar{margin:0 0 8px}
 .pane select{width:100%;flex:1}
 .pane:only-child .bar{display:none}
-.canvas{position:relative;display:grid;place-items:center;overflow:hidden;touch-action:none;user-select:none;flex:1;background:#041020;cursor:zoom-in;border-radius:10px}
+.canvas{position:relative;display:grid;place-items:center;overflow:hidden;touch-action:none;user-select:none;flex:1;background:#dfe7ef;cursor:zoom-in;border-radius:10px}
 .canvas.zoom{cursor:grab}
 .canvas.zoom:active{cursor:grabbing}
 .canvas img{position:absolute;pointer-events:none;transform-origin:center}
-.controls{padding:10px 16px;border-top:1px solid var(--border);justify-content:center;flex-wrap:wrap}
+.controls{padding:10px 16px;border-top:1px solid var(--stroke);justify-content:center;flex-wrap:wrap;background:white}
 .controls output{width:66px;text-align:center;font-size:13px;font-weight:650;font-variant-numeric:tabular-nums}
-#help{font-size:12px;color:var(--muted);margin:0 auto 10px;text-align:center}
-@media(min-width:1650px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:1210px){
-  #groups button{padding:0 10px}
-  .filters select{max-width:192px}
-  .caption button svg{display:none}
-  .caption button{padding:0 10px;min-width:44px}
-  .caption{padding:14px}
-}
-@media(max-width:1060px){
-  .filters .wrap{flex-wrap:wrap;gap:8px}
-  .filters select{flex:1;max-width:none}
-  #groups{width:100%;justify-content:space-between}
-  .filters .spacer,.tool-label{display:none}
-  #groups button{flex:1}
-  .cards{gap:18px}
+#help{font-size:12px;color:var(--muted);margin:0;padding:0 10px 10px;text-align:center;background:white}
+@media(max-width:1150px){
+  .hint,.caption button svg{display:none}
+  .caption button{padding:0 10px}
+  .cards{gap:16px}
+  .caption{padding:14px;gap:10px}
   .caption h2{font-size:14px}
-  .caption{gap:10px}
-  #stage.pair:not(.portrait){grid-auto-flow:row;grid-template-rows:repeat(2,minmax(0,1fr))}
+  .intro p{max-width:540px}
+  .intro .primary{padding:0 13px}
+}
+@media(max-width:980px){
+  #stage.pair{grid-auto-flow:row;grid-template-rows:repeat(2,minmax(0,1fr))}
+  .tool-label{display:none}
+  .caption{flex-wrap:wrap}
+  .caption .badge{display:none}
+  .caption>div:nth-child(2){flex:1}
 }
 @media(max-width:760px){
-  .cards,.cards.phones{grid-template-columns:minmax(0,1fr)}
+  body{background-size:900px 485px}
+  .wrap{width:calc(100% - 28px)}
+  .cards{grid-template-columns:minmax(0,1fr)}
   .preview.phone{aspect-ratio:auto;height:min(128vw,540px)}
-  #groups{justify-content:start;overflow:auto;scrollbar-width:none;gap:2px}
-  #groups button{font-size:12px;padding:0 9px}
-  #groups .count,header small,#results .hint,#help{display:none}
-  .intro{padding:26px 0}
+  .filters{padding:6px;margin-bottom:16px;overflow:auto;scrollbar-width:none}
+  #groups{width:100%;gap:0;justify-content:space-between}
+  #groups button{font-size:12px;padding:0 10px;flex:1}
+  #groups .count,header small,#help{display:none}
+  .intro{padding:9px 0 22px;align-items:start;gap:15px;flex-direction:column}
   .intro p{font-size:13px}
-  .filters .wrap{padding:6px 0 10px;gap:4px}
-  .filters select{padding-inline:7px;font-size:12px}
-  header img{width:76px;margin-left:-10px}
-  header .wrap{gap:2px;min-height:64px}
-  summary{padding:0 7px;font-size:12px}
-  details nav{right:0}
-  details:first-of-type nav{right:0}
-  #results{min-height:48px}
+  header img{width:94px;margin-left:-11px}
+  header .bar:first-child{min-height:64px}
+  .caption .badge{display:block}
   #tray{bottom:8px;padding:7px;gap:5px}
   #tray p{font-size:12px}
   #tray button{padding:0 10px}
@@ -175,19 +144,17 @@ dialog select{width:min(535px,44vw);flex-shrink:1}
   #stage{padding:4px;gap:4px}
   .pane .bar{gap:4px;margin-bottom:4px}
   .pane select{font-size:12px;padding-inline:5px}
-  #help,#native,#progress{display:none}
+  #native,#progress{display:none}
   .controls button{padding-inline:10px}
   .controls output{width:52px}
   #compare{padding:0 10px;min-width:44px}
 }
-@media(max-width:380px){
-  header img{width:63px}
-  header summary{padding-inline:3px;font-size:11px;gap:3px}
-  header summary svg{width:14px}
-  .caption,.phones .caption{padding:10px;gap:7px}
+@media(max-width:420px){
+  .caption{padding:12px;gap:7px}
   .caption button{padding:0 8px;font-size:12px}
   .controls button{min-width:38px;padding-inline:6px}
   #groups button{font-size:11px;padding-inline:4px}
+  .caption .badge{font-size:12px;min-width:32px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -201,50 +168,32 @@ dialog select{width:min(535px,44vw);flex-shrink:1}
   <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
   <symbol id="magnify" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></symbol>
 </svg>
-<header>
-  <div class="wrap bar">
-    <img src="assets/logo.svg" alt="Fulgur">
-    <small class="dim">Галерея макетов</small>
+<header class="wrap">
+  <div class="bar">
+    <img src="assets/logo-light.svg" alt="Fulgur">
+    <small>Галерея макетов</small>
     <div class="spacer"></div>
-    <details>
-      <summary>Контактные листы <svg><use href="#down"/></svg></summary>
-      <nav aria-label="Контактные листы">
-        <a target="_blank" href="sheets/home.jpg">Свой профиль ↗</a>
-        <a target="_blank" href="sheets/public.jpg">Публичные профили ↗</a>
-        <a target="_blank" href="sheets/inventory.jpg">Инвентарь ↗</a>
-        <a target="_blank" href="sheets/editor.jpg">Оформление ↗</a>
-        <a target="_blank" href="sheets/mobile.jpg">Телефоны ↗</a>
-        <a target="_blank" href="sheets/sections.jpg">Рабочие разделы ↗</a>
-        <a target="_blank" href="sheets/themes.jpg">Сравнение тем ↗</a>
-      </nav>
-    </details>
-
+    <a target="_blank" rel="noopener" href="contact.jpg">Контактный лист <svg><use href="#open"/></svg></a>
+  </div>
+  <div class="intro bar">
+    <div>
+      <h1>Личный кабинет</h1>
+      <p>Личный фон заменяет стандартный мир. В профиле он заметнее, а в рабочих разделах приглушён. У каждого раздела своя небольшая декорация.</p>
+    </div>
+    <button class="primary" id="backgrounds"><svg><use href="#side"/></svg>Сравнить фоны инвентаря</button>
   </div>
 </header>
-<main>
-  <div class="wrap intro">
-    <h1>Личный кабинет</h1>
-    <p class="dim">Шесть направлений дизайна Fulgur. Откройте макет или выберите два для сравнения.</p>
-  </div>
+<main class="wrap">
   <div class="filters">
-    <div class="wrap bar">
-      <div id="groups" class="bar" role="group" aria-label="Серия"></div>
-      <div class="spacer"></div>
-      <select id="concept" aria-label="Концепция"><option value="">Все концепции</option></select>
-      <select id="page" aria-label="Страница"><option value="">Все страницы</option></select>
-      <button id="reset" class="square" title="Сбросить фильтры" aria-label="Сбросить фильтры"><svg viewBox="0 0 24 24"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg></button>
-    </div>
+    <div id="groups" class="bar" role="group" aria-label="Раздел"></div>
+    <span class="hint">Откройте макет или выберите два для сравнения</span>
   </div>
-  <div class="wrap">
-    <div id="results" class="bar dim">
-      <output aria-live="polite"></output>
-      <div class="spacer"></div>
-      <span class="hint">В просмотре листайте стрелками ← → и меняйте масштаб колёсиком</span>
-    </div>
-    <section class="cards" aria-label="Макеты"></section>
-    <div id="empty" hidden><p>В этом сочетании фильтров нет экранов.</p><button>Показать все</button></div>
-  </div>
+  <section class="cards" aria-label="Макеты кабинета"></section>
 </main>
+<footer class="wrap dim">
+  «О себе», лента игровых событий, совместная сцена и «Мой город» — проектируемые возможности.
+  Игроки появляются в общей сцене с их согласия. Фигуры не показывают, кто сейчас в сети.
+</footer>
 <aside class="bar" id="tray" hidden aria-label="Сравнение">
   <p aria-live="polite"></p>
   <button id="start" class="primary"><svg><use href="#side"/></svg>Сравнить</button>
@@ -272,17 +221,20 @@ dialog select{width:min(535px,44vw);flex-shrink:1}
   </div>
   <p id="help"></p>
 </dialog>
-<script src="manifest.js"></script>
+<script src="manifest.js?v=16"></script>
 <script>
 const $ = query => document.querySelector(query);
 const data = window.framesData || [];
 const byId = id => data.find(f => f.id === id);
-const groups = {all:'Все', core:'Концепции', T:'Темы', M:'Телефоны', S:'Разделы'};
-const category = f => f.id[0] in groups ? f.id[0] : 'core';
+const groups = {all:'Все', profile:'Профиль', game:'Игра', account:'Аккаунт'};
+function category(f) {
+  if (['01','02','03','12','16'].includes(f.id)) return 'profile';
+  if (['10','13','14','15'].includes(f.id)) return 'account';
+  return 'game';
+}
 const cards = $('.cards'), modal = $('dialog'), stage = $('#stage');
-const concept = $('#concept'), page = $('#page');
 const icon = name => '<svg aria-hidden="true"><use href="#' + name + '"/></svg>';
-const caption = f => [f.id, f.page, category(f)==='T' ? f.theme : f.name].join(' · ');
+const caption = f => [f.id, f.page].join(' · ');
 const selected = new Set();
 let group = 'all', visible = [], opened = [], sequence = [];
 
@@ -295,10 +247,6 @@ for (const [key,label] of Object.entries(groups)) {
   btn.onclick = () => {group = key; filter()};
   $('#groups').append(btn);
 }
-for (const [key, name] of new Map(data.map(f => [f.concept, f.name]))) {
-  concept.add(new Option(key + ' · ' + name, key));
-}
-for (const title of new Set(data.map(f => f.page))) page.add(new Option(title, title));
 for (const f of data) {
   const card = document.createElement('article');
   card.className = 'card';
@@ -306,13 +254,14 @@ for (const f of data) {
   card.innerHTML = '<button class="preview"><img loading="lazy" decoding="async" alt=""><span class="magnify">' + icon('magnify') + '</span></button>' +
     '<div class="caption bar"><div class="badge"></div><div><h2></h2><p class="dim"></p></div><button></button></div>';
   const open = card.querySelector('.preview'), img = open.querySelector('img');
-  if (category(f) === 'M') open.classList.add('phone');
+  if (f.id === '16') open.classList.add('phone');
   open.setAttribute('aria-label', 'Открыть ' + caption(f));
+  if (f.id !== '16') open.style.aspectRatio = f.size.replace('×','/');
   img.src = f.file;
   open.onclick = () => show([f]);
   card.querySelector('.badge').textContent = f.id;
   card.querySelector('h2').textContent = f.page;
-  card.querySelector('p').textContent = f.name + (category(f) === 'T' ? ' · ' + f.theme : '') + (f.id === 'S6' ? ' · В разработке' : '');
+  card.querySelector('p').textContent = f.note || '';
   card.querySelector('.caption button').onclick = () => {
     if (selected.has(f.id)) selected.delete(f.id);
     else {
@@ -338,32 +287,13 @@ function updateSelection(){
   $('#start').disabled = selected.size !== 2;
 }
 function filter(){
-  const series = data.filter(f => group === 'all' || category(f) === group);
-  for (const select of [concept, page]) {
-    for (const option of select.options) {
-      option.disabled = !!option.value && !series.some(f => f[select.id] === option.value);
-      if (option.disabled && option.selected) select.value='';
-    }
-  }
-  visible = series.filter(f => (!concept.value || concept.value === f.concept) && (!page.value || page.value === f.page));
+  visible = data.filter(f => group === 'all' || category(f) === group);
   for(const btn of $('#groups').children) btn.setAttribute('aria-pressed',btn.dataset.group === group);
   for(const card of cards.children) card.hidden = !visible.includes(byId(card.dataset.id));
-  cards.classList.toggle('phones',visible.every(f => category(f) === 'M'));
-  $('#results output').textContent = 'Показано ' + visible.length + ' из ' + data.length;
-  $('#empty').hidden = visible.length > 0;
-  if ($('.filters').getBoundingClientRect().top <= 1) {
-    window.scrollBy(0, $('#results').getBoundingClientRect().top - $('.filters').offsetHeight);
-  }
 }
-concept.onchange = page.onchange = filter;
-$('#reset').onclick = $('#empty button').onclick = () => {
-  group='all';concept.value=page.value='';filter();
-};
+$('#backgrounds').onclick = () => show([byId('04'), byId('05')]);
 $('#clear').onclick = () => {selected.clear();updateSelection()};
 $('#start').onclick = () => show([...selected].map(byId));
-document.addEventListener('click',e => {
-  for(const menu of document.querySelectorAll('details')) if(!menu.contains(e.target) || e.target.closest('a')) menu.open=false;
-});
 
 // Both panes use the same normalized image coordinates and zoom factor.
 let scale = 1, cx = .5, cy = .5;
@@ -431,7 +361,6 @@ function show(frames, preserveZoom=false){
   try {history.replaceState(null,'','#'+frames.map(f=>f.id).join('+'))} catch {}
   stage.replaceChildren();
   stage.classList.toggle('pair',pair);
-  stage.classList.toggle('portrait',pair && frames.every(f => category(f)==='M'));
   for(const id of ['compare','jump','original','prev','next','progress']) $('#'+id).hidden=pair;
   $('#swap').hidden=!pair;
   $('#help').textContent=pair ? 'Масштаб и перемещение связаны. Откройте один макет, чтобы рассмотреть его отдельно.' :
@@ -480,25 +409,28 @@ $('#native').onclick=()=>{
 };
 $('#compare').onclick=()=>{
   const f=opened[0];
-  const other=[...selected].map(byId).find(x=>x!==f) || data.find(x=>x!==f && x.page===f.page) || data.find(x=>x!==f);
+  const suggested = {'02':'03','03':'02','04':'05','05':'04','16':'02'};
+  const other=[...selected].map(byId).find(x=>x!==f) || byId(suggested[f.id]) || data.find(x=>x!==f && x.page===f.page) || data.find(x=>x!==f);
   if(other) show([f,other]);
 };
-$('#close').onclick=()=>modal.close();
-modal.onclose=()=>{stage.replaceChildren();try {history.replaceState(null,'',location.href.split('#')[0])} catch {}};
+function closeViewer(){
+  modal.close();
+  stage.replaceChildren();
+  try {history.replaceState(null,'',location.href.split('#')[0])} catch {}
+}
+$('#close').onclick=closeViewer;
+modal.oncancel=e=>{e.preventDefault();closeViewer()};
 window.addEventListener('resize',transform);
 document.addEventListener('keydown',e=>{
   if(e.ctrlKey || e.altKey || e.metaKey || e.target.tagName==='SELECT') return;
-  if(!modal.open){
-    if(e.key==='Escape') for(const menu of document.querySelectorAll('details')) menu.open=false;
-    return;
-  }
+  if(!modal.open) return;
   const action={ArrowLeft:()=>move(-1),ArrowRight:()=>move(1),'+':()=>zoomTo(scale*1.35),'=':()=>zoomTo(scale*1.35),'-':()=>zoomTo(scale/1.35),'0':()=>zoomTo(1)}[e.key];
   if(action){e.preventDefault();action()}
 });
 function fromLink(){
   const frames=location.hash.slice(1).split('+').map(byId);
   if(frames.length<=2 && frames.every(Boolean) && frames[0]!==frames[1]) show(frames);
-  else if(modal.open) modal.close();
+  else if(modal.open) closeViewer();
 }
 updateSelection();
 filter();
