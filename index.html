@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="ru">
+<head><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Личный кабинет · Галерея Fulgur</title>
+<link rel="icon" href="assets/logo.svg">
+<style>
+@font-face{font-family:Montserrat;font-weight:100 900;src:url(assets/montserrat-latin-variable.woff2)}
+@font-face{font-family:Montserrat;font-weight:100 900;src:url(assets/montserrat-cyrillic-variable.woff2);unicode-range:U+0400-052F,U+2116}
+:root{
+  color-scheme:dark;
+  --ink:#f6f9ff;
+  --muted:#aec4df;
+  --panel:#102b4b;
+  --navy:#081a31;
+  --border:#ffffff25;
+  --gold:#ffb240;
+  --gutter:clamp(16px,4vw,86px);
+  font:500 14px/1.45 Montserrat,Arial,sans-serif;
+  background:var(--navy);
+  color:var(--ink);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,p{margin:0}
+body{background:radial-gradient(ellipse 75vw 490px at 12% 0,#13437780,transparent),linear-gradient(#0a2242,transparent 860px)}
+body:has(dialog[open]){overflow:hidden}
+button,select,a,summary{font:inherit;color:inherit;cursor:pointer;text-decoration:none}
+button,select,summary,.button{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border:1px solid var(--border);border-radius:11px;background:#ffffff06;
+  padding:0 15px;min-height:44px;font-weight:650;font-size:13px;
+}
+button,summary,.button{transition:background .15s,border-color .15s;white-space:nowrap}
+:focus-visible{outline:3px solid #78cafc;outline-offset:3px}
+button:hover,select:hover,summary:hover,.button:hover{background-color:#ffffff12;border-color:#ffffff68}
+button:disabled{opacity:.42;cursor:default}
+button[aria-pressed=true],.primary,.primary:hover{color:#10213c;background:var(--gold);border-color:var(--gold)}
+select{max-width:100%;min-width:0;background-color:#102c4d}
+svg{width:18px;height:18px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.wrap{width:min(100% - var(--gutter)*2,1760px);margin-inline:auto}
+.bar{display:flex;align-items:center;gap:10px}
+.spacer{flex:1}
+.dim{color:var(--muted)}
+header{border-bottom:1px solid var(--border);background:#071d3888}
+header .wrap{min-height:76px}
+header img{width:108px;margin-left:-15px}
+header small{font-size:13px;font-weight:600;border-left:1px solid #fff4;padding-left:18px}
+details{position:relative}
+summary{list-style:none;background:transparent;border-color:transparent}
+summary::-webkit-details-marker{display:none}
+details[open] summary{color:var(--gold)}
+details nav{
+  position:absolute;z-index:4;right:0;top:calc(100% + 6px);
+  background:var(--panel);box-shadow:0 18px 70px #020e2699;
+  padding:7px;min-width:232px;border-radius:16px;border:1px solid var(--border)
+}
+nav a{display:block;padding:13px;border-radius:10px;font-size:13px;font-weight:600}
+nav a:hover{background:#ffffff18}
+.intro{padding:42px 0 30px}
+h1{font-size:clamp(30px,3vw,49px);letter-spacing:-.043em;font-weight:750;line-height:1.13}
+.intro p{font-size:15px;margin-top:12px}
+.filters{position:sticky;top:0;background:#091f3cf5;border-block:1px solid var(--border);z-index:2}
+.filters .wrap{padding:12px 0}
+.filters select{max-width:230px;flex-shrink:1}
+#groups{gap:4px}
+#groups button{border:0;background:none;color:var(--muted)}
+#groups button:hover{background:#ffffff0b}
+#groups button[aria-pressed=true]{color:var(--gold);background:#ffb2401a}
+.count{font-size:11px;font-variant-numeric:tabular-nums;opacity:.85}
+#reset{padding:0 12px}
+#results{font-size:13px;min-height:60px}
+#results output{font-weight:700;color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;padding-bottom:146px;align-items:start}
+.cards.phones{grid-template-columns:repeat(auto-fit,minmax(min(100%,274px),1fr))}
+.card{background:var(--panel);border-radius:20px;box-shadow:0 5px 16px #04132766;min-width:0;overflow:hidden;border:1px solid var(--border)}
+.card:has([aria-pressed=true]){outline:2px solid var(--gold);border-color:transparent}
+.preview{
+  width:100%;display:flex;position:relative;overflow:hidden;border:none;background:#071831;
+  border-radius:0;padding:0;aspect-ratio:3/2;align-items:center;justify-content:center;
+}
+.preview img{width:100%;height:100%;object-fit:contain;display:block}
+.preview.phone{background:radial-gradient(ellipse,#245181,#081d37);padding:12px}
+.phones .preview.phone{aspect-ratio:auto;height:clamp(450px,46vw,630px)}
+.preview.phone img{width:auto;max-width:100%;border-radius:8px}
+.magnify{
+  background:#061630db;color:white;position:absolute;bottom:15px;right:15px;
+  width:44px;height:44px;display:grid;place-items:center;opacity:0;border-radius:12px;transition:opacity .15s
+}
+.preview:hover .magnify,.preview:focus-visible .magnify{opacity:1}
+.preview:focus-visible{outline-offset:-4px}
+.caption{padding:18px 20px;gap:15px}
+.badge{font-size:15px;font-weight:750;min-width:45px;padding:12px 8px;text-align:center;background:#ffb2401a;color:var(--gold);border-radius:11px}
+.caption h2{font-size:16px;line-height:1.25;font-weight:700;letter-spacing:-.02em}
+.caption p{font-size:12px;margin-top:4px}
+.caption button{margin-left:auto;flex-shrink:0}
+.caption>div:nth-child(2){min-width:0;overflow-wrap:anywhere}
+.phones .caption{padding:12px;gap:10px}
+.phones .caption h2{font-size:14px}
+.phones .caption button{padding:0 10px;flex-shrink:0}
+.phones .caption button svg{display:none}
+#empty{text-align:center;padding:80px 0}
+#empty button{margin-top:20px}
+#tray{
+  position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:3;gap:12px;
+  border:1px solid #ffffff44;border-radius:21px;padding:12px;
+  background:#173653;box-shadow:0 6px 55px #031022d9;white-space:nowrap;
+}
+#tray p{padding:0 8px;font-size:13px}
+.square{padding:0;min-width:44px}
+dialog{
+  background:#061427;color:inherit;
+  width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;
+  margin:0;padding:0;border:0;
+}
+dialog[open]{display:flex;flex-direction:column}
+dialog .tools{padding:10px 16px;background:#0e2744;border-bottom:1px solid var(--border)}
+dialog select{width:min(535px,44vw);flex-shrink:1}
+#stage{flex:1;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);min-height:0;gap:8px;padding:8px}
+.pane{display:flex;flex-direction:column;min-width:0;min-height:0}
+.pane .bar{margin:0 0 8px}
+.pane select{width:100%;flex:1}
+.pane:only-child .bar{display:none}
+.canvas{position:relative;display:grid;place-items:center;overflow:hidden;touch-action:none;user-select:none;flex:1;background:#041020;cursor:zoom-in;border-radius:10px}
+.canvas.zoom{cursor:grab}
+.canvas.zoom:active{cursor:grabbing}
+.canvas img{position:absolute;pointer-events:none;transform-origin:center}
+.controls{padding:10px 16px;border-top:1px solid var(--border);justify-content:center;flex-wrap:wrap}
+.controls output{width:66px;text-align:center;font-size:13px;font-weight:650;font-variant-numeric:tabular-nums}
+#help{font-size:12px;color:var(--muted);margin:0 auto 10px;text-align:center}
+@media(min-width:1650px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1210px){
+  #groups button{padding:0 10px}
+  .filters select{max-width:192px}
+  .caption button svg{display:none}
+  .caption button{padding:0 10px;min-width:44px}
+  .caption{padding:14px}
+}
+@media(max-width:1060px){
+  .filters .wrap{flex-wrap:wrap;gap:8px}
+  .filters select{flex:1;max-width:none}
+  #groups{width:100%;justify-content:space-between}
+  .filters .spacer,.tool-label{display:none}
+  #groups button{flex:1}
+  .cards{gap:18px}
+  .caption h2{font-size:14px}
+  .caption{gap:10px}
+  #stage.pair:not(.portrait){grid-auto-flow:row;grid-template-rows:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .cards,.cards.phones{grid-template-columns:minmax(0,1fr)}
+  .preview.phone{aspect-ratio:auto;height:min(128vw,540px)}
+  #groups{justify-content:start;overflow:auto;scrollbar-width:none;gap:2px}
+  #groups button{font-size:12px;padding:0 9px}
+  #groups .count,header small,#results .hint,#help{display:none}
+  .intro{padding:26px 0}
+  .intro p{font-size:13px}
+  .filters .wrap{padding:6px 0 10px;gap:4px}
+  .filters select{padding-inline:7px;font-size:12px}
+  header img{width:76px;margin-left:-10px}
+  header .wrap{gap:2px;min-height:64px}
+  summary{padding:0 7px;font-size:12px}
+  details nav{right:0}
+  details:first-of-type nav{right:0}
+  #results{min-height:48px}
+  #tray{bottom:8px;padding:7px;gap:5px}
+  #tray p{font-size:12px}
+  #tray button{padding:0 10px}
+  #tray #start:disabled{display:none}
+  dialog .tools,.controls{padding:6px;gap:4px}
+  .tools select{width:100%;padding-inline:6px;font-size:12px}
+  .tools .spacer{display:none}
+  #swap{margin-right:auto}
+  #stage{padding:4px;gap:4px}
+  .pane .bar{gap:4px;margin-bottom:4px}
+  .pane select{font-size:12px;padding-inline:5px}
+  #help,#native,#progress{display:none}
+  .controls button{padding-inline:10px}
+  .controls output{width:52px}
+  #compare{padding:0 10px;min-width:44px}
+}
+@media(max-width:380px){
+  header img{width:63px}
+  header summary{padding-inline:3px;font-size:11px;gap:3px}
+  header summary svg{width:14px}
+  .caption,.phones .caption{padding:10px;gap:7px}
+  .caption button{padding:0 8px;font-size:12px}
+  .controls button{min-width:38px;padding-inline:6px}
+  #groups button{font-size:11px;padding-inline:4px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true">
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="side" viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/></symbol>
+  <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="open" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4 9 15M9 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="magnify" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></symbol>
+</svg>
+<header>
+  <div class="wrap bar">
+    <img src="assets/logo.svg" alt="Fulgur">
+    <small class="dim">Галерея макетов</small>
+    <div class="spacer"></div>
+    <details>
+      <summary>Контактные листы <svg><use href="#down"/></svg></summary>
+      <nav aria-label="Контактные листы">
+        <a target="_blank" href="sheets/home.jpg">Свой профиль ↗</a>
+        <a target="_blank" href="sheets/public.jpg">Публичные профили ↗</a>
+        <a target="_blank" href="sheets/inventory.jpg">Инвентарь ↗</a>
+        <a target="_blank" href="sheets/editor.jpg">Оформление ↗</a>
+        <a target="_blank" href="sheets/mobile.jpg">Телефоны ↗</a>
+        <a target="_blank" href="sheets/sections.jpg">Рабочие разделы ↗</a>
+        <a target="_blank" href="sheets/themes.jpg">Сравнение тем ↗</a>
+      </nav>
+    </details>
+
+  </div>
+</header>
+<main>
+  <div class="wrap intro">
+    <h1>Личный кабинет</h1>
+    <p class="dim">Шесть направлений дизайна Fulgur. Откройте макет или выберите два для сравнения.</p>
+  </div>
+  <div class="filters">
+    <div class="wrap bar">
+      <div id="groups" class="bar" role="group" aria-label="Серия"></div>
+      <div class="spacer"></div>
+      <select id="concept" aria-label="Концепция"><option value="">Все концепции</option></select>
+      <select id="page" aria-label="Страница"><option value="">Все страницы</option></select>
+      <button id="reset" class="square" title="Сбросить фильтры" aria-label="Сбросить фильтры"><svg viewBox="0 0 24 24"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg></button>
+    </div>
+  </div>
+  <div class="wrap">
+    <div id="results" class="bar dim">
+      <output aria-live="polite"></output>
+      <div class="spacer"></div>
+      <span class="hint">В просмотре листайте стрелками ← → и меняйте масштаб колёсиком</span>
+    </div>
+    <section class="cards" aria-label="Макеты"></section>
+    <div id="empty" hidden><p>В этом сочетании фильтров нет экранов.</p><button>Показать все</button></div>
+  </div>
+</main>
+<aside class="bar" id="tray" hidden aria-label="Сравнение">
+  <p aria-live="polite"></p>
+  <button id="start" class="primary"><svg><use href="#side"/></svg>Сравнить</button>
+  <button id="clear" class="square" title="Снять выбор" aria-label="Снять выбор"><svg><use href="#cross"/></svg></button>
+</aside>
+<dialog aria-label="Просмотр макетов">
+  <div class="bar tools">
+    <select id="jump" aria-label="Открытый экран"></select>
+    <button id="swap">Поменять местами</button>
+    <span id="progress" class="dim"></span>
+    <div class="spacer"></div>
+    <button id="compare" title="Сравнить с другим макетом" aria-label="Сравнить с другим макетом"><svg><use href="#side"/></svg><span class="tool-label">Сравнить</span></button>
+    <a id="original" class="button square" target="_blank" title="Открыть файл" aria-label="Открыть оригинал"><svg><use href="#open"/></svg></a>
+    <button id="close" class="square" title="Закрыть (Esc)" aria-label="Закрыть"><svg><use href="#cross"/></svg></button>
+  </div>
+  <div id="stage"></div>
+  <div class="bar controls">
+    <button id="prev" class="square" aria-label="Предыдущий макет"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+    <button id="minus" class="square" aria-label="Уменьшить"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+    <output id="zoom"></output>
+    <button id="plus" class="square" aria-label="Увеличить"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+    <button id="fit">Вписать</button>
+    <button id="native" title="Исходный размер">1 : 1</button>
+    <button id="next" class="square" aria-label="Следующий макет"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+  </div>
+  <p id="help"></p>
+</dialog>
+<script src="manifest.js"></script>
+<script>
+const $ = query => document.querySelector(query);
+const data = window.framesData || [];
+const byId = id => data.find(f => f.id === id);
+const groups = {all:'Все', core:'Концепции', T:'Темы', M:'Телефоны', S:'Разделы'};
+const category = f => f.id[0] in groups ? f.id[0] : 'core';
+const cards = $('.cards'), modal = $('dialog'), stage = $('#stage');
+const concept = $('#concept'), page = $('#page');
+const icon = name => '<svg aria-hidden="true"><use href="#' + name + '"/></svg>';
+const caption = f => [f.id, f.page, category(f)==='T' ? f.theme : f.name].join(' · ');
+const selected = new Set();
+let group = 'all', visible = [], opened = [], sequence = [];
+
+// Keep the thumbnails in the DOM while filtering so they remain cached locally.
+for (const [key,label] of Object.entries(groups)) {
+  const btn = document.createElement('button');
+  const size = data.filter(f => key === 'all' || category(f) === key).length;
+  btn.innerHTML = label + ' <span class="count">' + size + '</span>';
+  btn.dataset.group = key;
+  btn.onclick = () => {group = key; filter()};
+  $('#groups').append(btn);
+}
+for (const [key, name] of new Map(data.map(f => [f.concept, f.name]))) {
+  concept.add(new Option(key + ' · ' + name, key));
+}
+for (const title of new Set(data.map(f => f.page))) page.add(new Option(title, title));
+for (const f of data) {
+  const card = document.createElement('article');
+  card.className = 'card';
+  card.dataset.id = f.id;
+  card.innerHTML = '<button class="preview"><img loading="lazy" decoding="async" alt=""><span class="magnify">' + icon('magnify') + '</span></button>' +
+    '<div class="caption bar"><div class="badge"></div><div><h2></h2><p class="dim"></p></div><button></button></div>';
+  const open = card.querySelector('.preview'), img = open.querySelector('img');
+  if (category(f) === 'M') open.classList.add('phone');
+  open.setAttribute('aria-label', 'Открыть ' + caption(f));
+  img.src = f.file;
+  open.onclick = () => show([f]);
+  card.querySelector('.badge').textContent = f.id;
+  card.querySelector('h2').textContent = f.page;
+  card.querySelector('p').textContent = f.name + (category(f) === 'T' ? ' · ' + f.theme : '') + (f.id === 'S6' ? ' · В разработке' : '');
+  card.querySelector('.caption button').onclick = () => {
+    if (selected.has(f.id)) selected.delete(f.id);
+    else {
+      if (selected.size === 2) selected.delete([...selected][1]);
+      selected.add(f.id);
+    }
+    updateSelection();
+  };
+  cards.append(card);
+}
+function updateSelection(){
+  for (const card of cards.children) {
+    const id = card.dataset.id, button = card.querySelector('.caption button');
+    const active = selected.has(id);
+    const label = active ? 'Выбрано' : selected.size === 2 ? 'Вместо ' + [...selected][1] : 'Сравнить';
+    button.setAttribute('aria-pressed',active);
+    button.title = (active ? 'Снять выбор ' : 'Добавить к сравнению ') + id;
+    button.setAttribute('aria-label',button.title);
+    button.innerHTML = icon(active ? 'tick' : 'side') + '<span>' + label + '</span>';
+  }
+  $('#tray').hidden = !selected.size;
+  $('#tray p').textContent = selected.size === 1 ? [...selected][0] + ' · Выберите второй экран' : [...selected].join('  +  ');
+  $('#start').disabled = selected.size !== 2;
+}
+function filter(){
+  const series = data.filter(f => group === 'all' || category(f) === group);
+  for (const select of [concept, page]) {
+    for (const option of select.options) {
+      option.disabled = !!option.value && !series.some(f => f[select.id] === option.value);
+      if (option.disabled && option.selected) select.value='';
+    }
+  }
+  visible = series.filter(f => (!concept.value || concept.value === f.concept) && (!page.value || page.value === f.page));
+  for(const btn of $('#groups').children) btn.setAttribute('aria-pressed',btn.dataset.group === group);
+  for(const card of cards.children) card.hidden = !visible.includes(byId(card.dataset.id));
+  cards.classList.toggle('phones',visible.every(f => category(f) === 'M'));
+  $('#results output').textContent = 'Показано ' + visible.length + ' из ' + data.length;
+  $('#empty').hidden = visible.length > 0;
+  if ($('.filters').getBoundingClientRect().top <= 1) {
+    window.scrollBy(0, $('#results').getBoundingClientRect().top - $('.filters').offsetHeight);
+  }
+}
+concept.onchange = page.onchange = filter;
+$('#reset').onclick = $('#empty button').onclick = () => {
+  group='all';concept.value=page.value='';filter();
+};
+$('#clear').onclick = () => {selected.clear();updateSelection()};
+$('#start').onclick = () => show([...selected].map(byId));
+document.addEventListener('click',e => {
+  for(const menu of document.querySelectorAll('details')) if(!menu.contains(e.target) || e.target.closest('a')) menu.open=false;
+});
+
+// Both panes use the same normalized image coordinates and zoom factor.
+let scale = 1, cx = .5, cy = .5;
+const limit = (x,lo,hi) => Math.min(hi,Math.max(lo,x));
+function transform(){
+  for(const canvas of stage.querySelectorAll('.canvas')){
+    const img = canvas.firstElementChild;
+    if (!img.naturalWidth) continue;
+    const w=canvas.clientWidth,h=canvas.clientHeight;
+    const ratio = Math.min(w/img.naturalWidth,h/img.naturalHeight)*scale;
+    const iw=img.naturalWidth*ratio,ih=img.naturalHeight*ratio;
+    const x=Math.max(0,(iw-w)/2), y=Math.max(0,(ih-h)/2);
+    img.style.width=iw+'px';
+    img.style.transform='translate('+limit((.5-cx)*iw,-x,x)+'px,'+limit((.5-cy)*ih,-y,y)+'px)';
+    canvas.classList.toggle('zoom',scale>1);
+  }
+  $('#zoom').textContent = Math.round(scale*100) + '%';
+  $('#minus').disabled = scale <= 1;
+  $('#plus').disabled = scale >= 8;
+}
+function zoomTo(value,canvas,point){
+  const old=scale;
+  scale=limit(value,1,8);
+  if (scale === 1) cx=cy=.5;
+  else if (point) {
+    const box=canvas.getBoundingClientRect(),pic=canvas.firstElementChild.getBoundingClientRect();
+    cx=limit((point.clientX-pic.x-(point.clientX-box.x-box.width/2)*old/scale)/pic.width,0,1);
+    cy=limit((point.clientY-pic.y-(point.clientY-box.y-box.height/2)*old/scale)/pic.height,0,1);
+  }
+  transform();
+}
+function pan(canvas){
+  let start;
+  canvas.onwheel=e=>{
+    e.preventDefault();
+    zoomTo(scale*Math.exp(-e.deltaY*.002),canvas,e);
+  };
+  canvas.onpointerdown=e=>{
+    if(!e.isPrimary || e.button !== 0) return;
+    canvas.setPointerCapture(e.pointerId);
+    const pic=canvas.firstElementChild.getBoundingClientRect(),box=canvas.getBoundingClientRect();
+    start={x:e.clientX,y:e.clientY,cx:(box.x+box.width/2-pic.x)/pic.width,cy:(box.y+box.height/2-pic.y)/pic.height,pic};
+  };
+  canvas.onpointermove=e=>{
+    if(!start || !e.isPrimary || scale===1) return;
+    cx=limit(start.cx-(e.clientX-start.x)/start.pic.width,0,1);
+    cy=limit(start.cy-(e.clientY-start.y)/start.pic.height,0,1);
+    transform();
+  };
+  canvas.onpointerup=e=>{
+    if(!start || !e.isPrimary) return;
+    if(Math.hypot(start.x-e.clientX,start.y-e.clientY)<5) zoomTo(scale===1 ? 2 : 1,canvas,e);
+    start=null;
+  };
+  canvas.onpointercancel=()=>{start=null};
+}
+function fill(select,list,current){
+  select.replaceChildren(...list.map(f=>new Option(caption(f),f.id,false,f===current)));
+}
+function show(frames, preserveZoom=false){
+  const pair=frames.length===2, first=frames[0];
+  opened=frames;
+  sequence=visible.includes(first) ? visible : data;
+  if(!modal.open) modal.showModal();
+  try {history.replaceState(null,'','#'+frames.map(f=>f.id).join('+'))} catch {}
+  stage.replaceChildren();
+  stage.classList.toggle('pair',pair);
+  stage.classList.toggle('portrait',pair && frames.every(f => category(f)==='M'));
+  for(const id of ['compare','jump','original','prev','next','progress']) $('#'+id).hidden=pair;
+  $('#swap').hidden=!pair;
+  $('#help').textContent=pair ? 'Масштаб и перемещение связаны. Откройте один макет, чтобы рассмотреть его отдельно.' :
+    'Нажмите на изображение, чтобы увеличить. Перетащите для перемещения. Esc закрывает просмотр.';
+  if(!pair){
+    fill($('#jump'),sequence,first);
+    $('#progress').textContent=(sequence.indexOf(first)+1)+' / '+sequence.length;
+    $('#original').href=first.file;
+    $('#prev').disabled=$('#next').disabled=sequence.length<2;
+  }
+  for(const [i,f] of frames.entries()){
+    const pane=document.createElement('section');
+    pane.className='pane';
+    pane.innerHTML='<div class="bar"><select></select><button class="square" title="Рассмотреть отдельно">'+icon('magnify')+'</button></div><div class="canvas"><img alt="" draggable="false"></div>';
+    if(pair){
+      const select=pane.querySelector('select');
+      select.setAttribute('aria-label','Макет ' + (i+1));
+      fill(select,data.filter(item=>item!==frames[1-i]),f);
+      select.onchange=()=>show(frames.map((item,k)=>k===i?byId(select.value):item),true);
+      pane.querySelector('button').onclick=()=>show([f]);
+      pane.querySelector('button').setAttribute('aria-label','Открыть отдельно ' + f.id);
+    }
+    const img=pane.querySelector('img');
+    img.alt=caption(f);
+    img.onload=transform;
+    img.src=f.file;
+    pan(pane.querySelector('.canvas'));
+    stage.append(pane);
+  }
+  zoomTo(preserveZoom ? scale : 1);
+  $('#close').focus({preventScroll:true});
+}
+function move(delta){
+  if(opened.length===1 && sequence.length>1) show([sequence[(sequence.indexOf(opened[0])+delta+sequence.length)%sequence.length]]);
+}
+$('#jump').onchange=e=>show([byId(e.target.value)]);
+$('#swap').onclick=()=>show(opened.slice().reverse(),true);
+$('#prev').onclick=()=>move(-1);
+$('#next').onclick=()=>move(1);
+$('#fit').onclick=()=>zoomTo(1);
+$('#plus').onclick=()=>zoomTo(scale*1.35);
+$('#minus').onclick=()=>zoomTo(scale/1.35);
+$('#native').onclick=()=>{
+  const img=stage.querySelector('img'),box=img.parentNode;
+  zoomTo(Math.max(img.naturalWidth/box.clientWidth,img.naturalHeight/box.clientHeight));
+};
+$('#compare').onclick=()=>{
+  const f=opened[0];
+  const other=[...selected].map(byId).find(x=>x!==f) || data.find(x=>x!==f && x.page===f.page) || data.find(x=>x!==f);
+  if(other) show([f,other]);
+};
+$('#close').onclick=()=>modal.close();
+modal.onclose=()=>{stage.replaceChildren();try {history.replaceState(null,'',location.href.split('#')[0])} catch {}};
+window.addEventListener('resize',transform);
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey || e.altKey || e.metaKey || e.target.tagName==='SELECT') return;
+  if(!modal.open){
+    if(e.key==='Escape') for(const menu of document.querySelectorAll('details')) menu.open=false;
+    return;
+  }
+  const action={ArrowLeft:()=>move(-1),ArrowRight:()=>move(1),'+':()=>zoomTo(scale*1.35),'=':()=>zoomTo(scale*1.35),'-':()=>zoomTo(scale/1.35),'0':()=>zoomTo(1)}[e.key];
+  if(action){e.preventDefault();action()}
+});
+function fromLink(){
+  const frames=location.hash.slice(1).split('+').map(byId);
+  if(frames.length<=2 && frames.every(Boolean) && frames[0]!==frames[1]) show(frames);
+  else if(modal.open) modal.close();
+}
+updateSelection();
+filter();
+fromLink();
+window.addEventListener('hashchange',fromLink);
+</script>
+</body>
+</html>
