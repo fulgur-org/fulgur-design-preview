@@ -410,11 +410,11 @@ window.framesData = [
   {"page":"Меню кабинета","note":"Поиск и выбор раздела","group":"Кабинет","file":"screens/18-mobile-menu-light.png","darkFile":"screens/18-mobile-menu-dark.png","size":"860×2000","phone":true,"id":"18"},
   {"page":"Настройки","note":"Тема сайта, язык и уведомления","group":"Кабинет","file":"screens/19-settings-light.png","darkFile":"screens/19-settings-dark.png","size":"1600×1080","phone":false,"id":"19"},
   {"page":"Голосовые комнаты","note":"Внутри комнаты «У костра»","group":"Кабинет","file":"screens/20-voice-room-light.png","darkFile":"screens/20-voice-room-dark.png","size":"1600×1080","phone":false,"id":"20"},
-  {"page":"Профиль BF_GO","note":"Гость · Лисёнок и фонарь","group":"Профиль","file":"account-social/screens/01-profile-light.png","darkFile":"account-social/screens/01-profile-dark.png","size":"1600×1080","phone":false,"id":"21"},
-  {"page":"Ответ игрока","note":"Ранняя идея · Гость сравнивает ответ с выбором игрока","group":"Профиль","file":"account-social/screens/02-answer-light.png","darkFile":"account-social/screens/02-answer-dark.png","size":"1600×1080","phone":false,"id":"22"},
+  {"page":"Профиль BF_GO","note":"Лисёнок, фонарь и витрина постройки","group":"Профиль","file":"account-social/screens/01-profile-light.png?v=2","darkFile":"account-social/screens/01-profile-dark.png?v=2","size":"1600×1080","phone":false,"id":"21"},
+  {"page":"Профиль с друзьями","note":"Северная гавань · Друзья в кадре и постройка","group":"Профиль","file":"account-social/screens/02-answer-light.png?v=2","darkFile":"account-social/screens/02-answer-dark.png?v=2","size":"1600×1080","phone":false,"id":"22"},
   {"page":"Мой профиль","note":"Кабинет владельца","group":"Профиль","file":"account-social/screens/03-overview-light.png","darkFile":"account-social/screens/03-overview-dark.png","size":"1600×1080","phone":false,"id":"23"},
   {"page":"Оформление","note":"Сцена, спутник и предмет","group":"Оформление","file":"account-social/screens/04-scene-light.png","darkFile":"account-social/screens/04-scene-dark.png","size":"1600×1080","phone":false,"id":"24"},
-  {"page":"О себе","note":"Ранняя идея · Вопрос гостю в карточке профиля","group":"Оформление","file":"account-social/screens/05-about-light.png","darkFile":"account-social/screens/05-about-dark.png","size":"1600×1080","phone":false,"id":"25"},
+  {"page":"О себе","note":"Описание, интересы и предпросмотр","group":"Оформление","file":"account-social/screens/05-about-light.png?v=2","darkFile":"account-social/screens/05-about-dark.png?v=2","size":"1600×1080","phone":false,"id":"25"},
   {"page":"Друзья в кадре","note":"Участники и выбор позы","group":"Оформление","file":"account-social/screens/06-invitation-light.png","darkFile":"account-social/screens/06-invitation-dark.png","size":"1600×1080","phone":false,"id":"26"},
   {"page":"Мои друзья","note":"Доступность для совместной игры","group":"Друзья","file":"account-social/screens/07-friends-light.png","darkFile":"account-social/screens/07-friends-dark.png","size":"1600×1080","phone":false,"id":"27"},
   {"page":"Входящие","note":"Заявки и приглашения","group":"Друзья","file":"account-social/screens/08-inbox-light.png","darkFile":"account-social/screens/08-inbox-dark.png","size":"1600×1080","phone":false,"id":"28"},
@@ -425,7 +425,7 @@ window.framesData = [
   {"page":"Весь город","note":"Вариант на 13 жителей · Общий план","group":"Город","file":"account-social/screens/13-panorama-light.png","darkFile":"account-social/screens/13-panorama-dark.png","size":"1600×1080","phone":false,"id":"33"},
   {"page":"Мой город","note":"Кабинет мэра","group":"Город","file":"account-social/screens/14-mayor-light.png","darkFile":"account-social/screens/14-mayor-dark.png","size":"1600×1080","phone":false,"id":"34"},
   {"page":"Постановка","note":"Смена городского портрета","group":"Город","file":"account-social/screens/15-staging-light.png","darkFile":"account-social/screens/15-staging-dark.png","size":"1600×1080","phone":false,"id":"35"},
-  {"page":"Профиль BF_GO","note":"Ранняя идея · Профиль с вопросом на телефоне","group":"Профиль","file":"account-social/screens/16-mobile-profile-light.png","darkFile":"account-social/screens/16-mobile-profile-dark.png","size":"860×2000","phone":true,"id":"36"},
+  {"page":"Профиль BF_GO","note":"Постройка и награды на телефоне","group":"Профиль","file":"account-social/screens/16-mobile-profile-light.png?v=2","darkFile":"account-social/screens/16-mobile-profile-dark.png?v=2","size":"860×2000","phone":true,"id":"36"},
   {"page":"Друзья","note":"Входящие приглашения","group":"Друзья","file":"account-social/screens/17-mobile-friends-light.png","darkFile":"account-social/screens/17-mobile-friends-dark.png","size":"860×2000","phone":true,"id":"37"},
   {"page":"Северная гавань","note":"Город с телефона","group":"Город","file":"account-social/screens/18-mobile-town-light.png","darkFile":"account-social/screens/18-mobile-town-dark.png","size":"860×2000","phone":true,"id":"38"},
   {"page":"Инвентарь · Северная гавань","note":"Латунные крепления, компас и фонарь на причале","group":"Оформление","file":"account-style-preview/01-inventory-harbor.png","darkFile":"account-style-preview/01-inventory-harbor.png","single":true,"size":"1460×1077","phone":false,"id":"39"},
@@ -539,7 +539,7 @@ const sectionList = key => {
   const first=(priority[key]||[]).map(id=>data[Number(id)-1]);
   return first.concat(data.filter(f=>!first.includes(f) && (key==='all' || (key==='phone' ? f.phone : f.group===sections[key][0]))));
 };
-const previewPath = f => 'thumbs/'+f.key+'.webp';
+const previewPath = f => 'thumbs/'+f.key+'.webp'+new URL(f.file,document.baseURI).search;
 const cards = $('.cards'), modal = $('dialog'), stage = $('#stage');
 const icon = name => '<svg aria-hidden="true"><use href="#' + name + '"/></svg>';
 const caption = f => [f.id, f.page].join(' · ');
