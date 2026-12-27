@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Макеты личного кабинета · Fulgur</title>
+<link rel="icon" href="assets/logo-light.svg">
+<style>
+@font-face{font-family:Montserrat;font-weight:100 900;font-display:swap;src:url(assets/montserrat-latin-variable.woff2)}
+@font-face{font-family:Montserrat;font-weight:100 900;font-display:swap;src:url(assets/montserrat-cyrillic-variable.woff2);unicode-range:U+0400-052F,U+2116}
+:root{
+  --blue:#103965;--ink:#152e4e;--muted:#556b83;--gold:#ffac1d;--stroke:#dbe4ed;
+  color:var(--ink);background:#f6f8fa;font:500 14px/1.5 Montserrat,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,p{margin:0}
+body{background:url(assets/site-top-pattern-1-light-1600.webp) top center/100% 490px no-repeat}
+body:has(dialog[open]){overflow:hidden}
+button,select,a{font:inherit;color:inherit;cursor:pointer;text-decoration:none}
+button,select,.button{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border:1px solid var(--stroke);border-radius:12px;background:white;
+  padding:0 16px;min-height:44px;font-weight:650;font-size:13px;
+}
+button,.button{transition:background .15s,border-color .15s;white-space:nowrap}
+:focus-visible{outline:3px solid #53aff4;outline-offset:3px}
+button:hover,select:hover,.button:hover{background:#edf5fc;border-color:#acc3d8}
+button:disabled{opacity:.42;cursor:default}
+.primary{color:#172938;background:var(--gold);border-color:transparent;font-weight:720}
+.primary:hover{background:#ffc04b;border-color:transparent}
+select{max-width:100%;min-width:0}
+svg{width:18px;height:18px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.wrap{width:min(100% - clamp(40px,10vw,170px),1380px);margin-inline:auto}
+.bar{display:flex;align-items:center;gap:12px}
+.spacer{flex:1}
+.dim{color:var(--muted)}
+header{color:white}
+header .bar:first-child{min-height:82px}
+header img{width:128px;margin-left:-14px}
+header small{font-size:13px;font-weight:600;border-left:1px solid #fff5;padding-left:18px}
+header a{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:620;min-height:44px}
+header a:hover{text-decoration:underline;text-underline-offset:5px}
+.intro{padding:9px 0 30px;justify-content:space-between}
+h1{font-size:clamp(29px,3vw,39px);letter-spacing:-.035em;font-weight:720;line-height:1.18}
+.intro p{font-size:14px;margin-top:8px;max-width:665px;color:#ecf4ff}
+.shortcuts{gap:8px}
+.shortcuts button{background:#0e3259c4;border-color:#ffffff73;color:white}
+.shortcuts button:hover{background:#295981}
+.shortcuts .primary{background:var(--gold);color:var(--ink);border-color:transparent}
+.shortcuts .primary:hover{background:#ffc04b}
+.filters{display:flex;align-items:center;gap:12px;background:white;box-shadow:0 4px 20px #0f375f10;border-radius:17px;padding:8px;margin-bottom:22px}
+#themes{background:#edf2f7;border-radius:12px;gap:0;margin-left:auto}
+#themes button{border:0;background:transparent;color:var(--muted)}
+#themes button:hover{color:var(--blue)}
+#themes [aria-pressed=true]{color:white;background:var(--ink)}
+#themes [aria-pressed=true]:hover{color:white}
+#themes [aria-pressed=true][data-theme=light]{background:white;color:var(--ink);box-shadow:0 1px 5px #0d345636}
+#backgrounds{margin-left:auto;border-color:transparent;color:var(--blue)}
+.themeToggle{background:#f4f7fa}
+#stage .themeToggle{background:white}
+#groups{gap:4px}
+#groups button{border:0;color:var(--muted);gap:8px}
+#groups button[aria-pressed=true]{color:#60390a;background:#fff0d6}
+.count{font-size:11px;font-variant-numeric:tabular-nums;opacity:.85}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch}
+.card{background:#fff;box-shadow:0 5px 25px #0d345611;min-width:0;border-radius:19px;overflow:hidden;border:1px solid #e8eef5;display:flex;flex-direction:column}
+.card:has([aria-pressed=true]){outline:2px solid #fa9b03}
+.preview{
+  width:100%;display:flex;position:relative;overflow:hidden;border:none;background:#eef3f8;
+  border-radius:0;padding:0;aspect-ratio:8/5;align-items:center;justify-content:center;cursor:zoom-in;
+}
+.preview img{width:100%;height:100%;object-fit:contain;display:block}
+.preview.phone{background:linear-gradient(115deg,#e3edf8,#f1f5f8);padding:10px}
+.preview.phone img{width:auto;max-width:100%;box-shadow:0 3px 16px #0d34561f}
+.magnify{
+  background:#0b325ad9;color:white;position:absolute;bottom:15px;right:15px;
+  width:44px;height:44px;display:grid;place-items:center;opacity:0;border-radius:50%;transition:opacity .15s
+}
+.preview:hover .magnify,.preview:focus-visible .magnify{opacity:1}
+.preview:focus-visible{outline-offset:-4px}
+.caption{padding:17px 18px;gap:14px;flex:1}
+.badge{font-size:14px;font-weight:740;min-width:40px;padding:9px 5px;text-align:center;background:#fff1dc;color:#905301;border-radius:11px}
+.caption h2{font-size:16px;line-height:1.28;font-weight:690;letter-spacing:-.021em}
+.caption p{font-size:12px;margin-top:4px}
+.caption button{margin-left:auto;flex-shrink:0;color:var(--blue)}
+.caption button[aria-pressed=true]{color:var(--blue);background:#e5f2ff;border-color:#adcae6}
+.caption>div:nth-child(2){min-width:0;overflow-wrap:anywhere}
+footer{padding:34px 0 96px;font-size:13px}
+footer a{display:block;width:fit-content;color:var(--blue);font-weight:650;margin-top:14px;text-decoration:underline;text-underline-offset:4px}
+#tray{
+  position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:3;gap:12px;
+  border:1px solid #d6e0e9;border-radius:20px;padding:11px;
+  background:white;box-shadow:0 4px 42px #041e393b;white-space:nowrap;
+}
+#tray p{padding:0 8px;font-size:13px;font-weight:650}
+.square{padding:0;min-width:44px}
+dialog{
+  background:#e9eff4;color:inherit;
+  width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;
+  margin:0;padding:0;border:0;
+}
+dialog[open]{display:flex;flex-direction:column}
+dialog .tools{padding:10px 16px;background:white;border-bottom:1px solid var(--stroke)}
+dialog select{width:min(505px,44vw);flex-shrink:1}
+#stage{flex:1;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);min-height:0;gap:8px;padding:8px}
+.pane{display:flex;flex-direction:column;min-width:0;min-height:0}
+.pane .bar{margin:0 0 8px}
+.pane select{width:100%;flex:1}
+.pane:only-child .bar{display:none}
+.canvas{position:relative;display:grid;place-items:center;overflow:hidden;touch-action:none;user-select:none;flex:1;background:#dfe7ef;cursor:zoom-in;border-radius:10px}
+.canvas.zoom{cursor:grab}
+.canvas.zoom:active{cursor:grabbing}
+.canvas img{position:absolute;pointer-events:none;transform-origin:center}
+.controls{padding:10px 16px;border-top:1px solid var(--stroke);justify-content:center;flex-wrap:wrap;background:white}
+.controls output{width:66px;text-align:center;font-size:13px;font-weight:650;font-variant-numeric:tabular-nums}
+#help{font-size:12px;color:var(--muted);margin:0;padding:0 10px 10px;text-align:center;background:white}
+@media(max-width:1150px){
+  #groups .count{display:none}
+  .filters button{font-size:12px;padding-inline:10px}
+  .caption button svg{display:none}
+  .caption button{padding:0 10px}
+  .cards{gap:16px}
+  .caption{padding:14px;gap:10px}
+  .caption h2{font-size:14px}
+  .intro p{max-width:540px}
+  .intro .primary{padding:0 13px}
+}
+@media(max-width:980px){
+  .intro{align-items:start;gap:16px;flex-direction:column}
+  .intro p{max-width:655px}
+  #stage.pair{grid-auto-flow:row;grid-template-rows:repeat(2,minmax(0,1fr))}
+  .tool-label{display:none}
+  .caption{flex-wrap:wrap}
+  .caption .badge{display:none}
+  .caption>div:nth-child(2){flex:1}
+}
+@media(max-width:860px){
+  .long{display:none}
+  .filters button{padding-inline:8px}
+}
+@media(max-width:760px){
+  body{background-size:900px 485px}
+  .wrap{width:calc(100% - 28px)}
+  .cards{grid-template-columns:minmax(0,1fr)}
+  .preview.phone{aspect-ratio:auto;height:min(128vw,540px)}
+  .filters{padding:6px;margin-bottom:16px;flex-wrap:wrap;gap:5px}
+  #themes{margin-left:0;order:-2}
+  #themes button,#backgrounds{font-size:11px;gap:5px;padding:0 8px}
+  #backgrounds{order:-1}
+  .shortcuts{gap:6px;width:100%}
+  .shortcuts button,.intro .primary{padding-inline:8px;font-size:12px;gap:6px}
+  #groups{width:100%;gap:0;justify-content:space-between}
+  #groups button{font-size:12px;padding:0 10px;flex:1}
+  #groups .count,header small,#help{display:none}
+  .intro{padding:9px 0 22px;align-items:start;gap:15px;flex-direction:column}
+  .intro p{font-size:13px}
+  .intro h1{font-size:27px}
+  header img{width:94px;margin-left:-11px}
+  header .bar:first-child{min-height:64px}
+  .caption .badge{display:block}
+  #tray{bottom:8px;padding:7px;gap:5px}
+  #tray p{font-size:12px}
+  #tray button{padding:0 10px}
+  #tray #start:disabled{display:none}
+  dialog .tools,.controls{padding:6px;gap:4px}
+  .tools select{width:100%;padding-inline:6px;font-size:12px}
+  .tools .spacer{display:none}
+  #swap{margin-right:auto}
+  #stage{padding:4px;gap:4px}
+  .pane .bar{gap:4px;margin-bottom:4px}
+  .pane select{font-size:12px;padding-inline:5px}
+  #native,#progress{display:none}
+  .controls button{padding-inline:10px}
+  .controls output{width:52px}
+  #compare{padding:0 10px;min-width:44px}
+  .tools .themeToggle{min-width:44px;padding:0}
+  #swap{font-size:12px;padding-inline:10px}
+}
+@media(max-width:420px){
+  .shortcuts button{flex:1}
+  #themes button,#backgrounds{padding-inline:5px}
+  #themes svg{width:15px;height:15px}
+  .pane .themeToggle{font-size:11px;gap:4px;padding-inline:6px}
+  .caption{padding:12px;gap:7px}
+  .caption button{padding:0 8px;font-size:12px}
+  .controls button{min-width:38px;padding-inline:6px}
+  #groups button{font-size:11px;padding-inline:4px}
+  .caption .badge{font-size:12px;min-width:32px}
+}
+@media(max-width:365px){
+  .shortcuts button{font-size:11px;padding-inline:6px}
+  #themes svg,.shortcuts svg{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true">
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="side" viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/></symbol>
+  <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></symbol>
+  <symbol id="bag" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="16" rx="4"/><path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6m-7-12h6"/></symbol>
+  <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3"/></symbol>
+  <symbol id="bubble" viewBox="0 0 24 24"><path d="M3 20l1.5-4A9 9 0 1 1 8 19Z"/></symbol>
+  <symbol id="open" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4 9 15M9 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="magnify" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></symbol>
+</svg>
+<header class="wrap">
+  <div class="bar">
+    <img src="assets/logo-light.svg" alt="Fulgur">
+    <a href="index.html">Вся галерея</a>
+    <div class="spacer"></div>
+    <a id="sheet" target="_blank" rel="noopener" href="contact.jpg">Контактный лист <svg><use href="#open"/></svg></a>
+  </div>
+  <div class="intro bar">
+    <div>
+      <h1>Базовая серия</h1>
+      <p>Сравните светлую и тёмную темы. В профиле личный фон заменяет фирменный. В рабочих разделах он приглушён, а декорации остаются у края панели.</p>
+    </div>
+    <nav class="bar shortcuts" aria-label="Быстрый просмотр">
+      <button class="primary" data-screen="04"><svg><use href="#bag"/></svg>Инвентарь</button>
+      <button data-screen="08"><svg><use href="#bubble"/></svg>Чат</button>
+      <button data-screen="09"><svg><use href="#mic"/></svg>Голос</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="filters">
+    <div id="groups" class="bar" role="group" aria-label="Раздел"></div>
+    <button id="backgrounds" title="Сравнить фоны инвентаря"><svg><use href="#side"/></svg><span>Фоны<span class="long"> инвентаря</span></span></button>
+    <div id="themes" class="bar" role="group" aria-label="Тема макетов">
+      <button data-theme="dark"><svg><use href="#moon"/></svg>Тёмная</button>
+      <button data-theme="light"><svg><use href="#sun"/></svg>Светлая</button>
+    </div>
+  </div>
+  <section class="cards" aria-label="Макеты кабинета"></section>
+</main>
+<footer class="wrap dim">
+  «О себе», лента игровых событий, совместная сцена и «Мой город» — проектируемые возможности.
+  Игроки появляются в общей сцене с их согласия. Фигуры не показывают, кто сейчас в сети.
+  <a href="previous/index.html">Предыдущая серия макетов</a>
+</footer>
+<aside class="bar" id="tray" hidden aria-label="Сравнение">
+  <p aria-live="polite"></p>
+  <button id="start" class="primary"><svg><use href="#side"/></svg>Сравнить</button>
+  <button id="clear" class="square" title="Снять выбор" aria-label="Снять выбор"><svg><use href="#cross"/></svg></button>
+</aside>
+<dialog aria-label="Просмотр макетов">
+  <div class="bar tools">
+    <select id="jump" aria-label="Открытый экран"></select>
+    <button id="swap">Поменять местами</button>
+    <span id="progress" class="dim"></span>
+    <div class="spacer"></div>
+    <button class="themeToggle" id="switchTheme"></button>
+    <button id="compare" title="Сравнить темы" aria-label="Сравнить темы"><svg><use href="#side"/></svg><span class="tool-label">Сравнить темы</span></button>
+    <a id="original" class="button square" target="_blank" title="Открыть файл" aria-label="Открыть оригинал"><svg><use href="#open"/></svg></a>
+    <button id="close" class="square" title="Закрыть (Esc)" aria-label="Закрыть"><svg><use href="#cross"/></svg></button>
+  </div>
+  <div id="stage"></div>
+  <div class="bar controls">
+    <button id="prev" class="square" aria-label="Предыдущий макет"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+    <button id="minus" class="square" aria-label="Уменьшить"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+    <output id="zoom"></output>
+    <button id="plus" class="square" aria-label="Увеличить"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+    <button id="fit">Вписать</button>
+    <button id="native" title="Исходный размер">1 : 1</button>
+    <button id="next" class="square" aria-label="Следующий макет"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+  </div>
+  <p id="help"></p>
+</dialog>
+<script src="manifest.js?v=minimal1"></script>
+<script>
+const $ = query => document.querySelector(query);
+const data = window.framesData;
+const themes = {dark:'Тёмная', light:'Светлая'};
+const variants = new Map();
+const keyOf = (id,theme) => theme==='light' ? id+'-light' : id;
+for(const f of data){
+  for(const theme of Object.keys(themes)) {
+    const key=keyOf(f.id,theme);
+    variants.set(key,{...f,theme,key,file:theme==='dark'?f.darkFile:f.file});
+  }
+}
+let theme = 'dark';
+const frame = (id,mode=theme) => variants.get(keyOf(id,mode));
+const alternate = f => frame(f.id,f.theme==='light'?'dark':'light');
+const groups = {all:'Все', profile:'Профиль', game:'Игра', account:'Аккаунт',mobile:'Телефон'};
+function category(f) {
+  if (['16','17','18'].includes(f.id)) return 'mobile';
+  if (['01','02','03','12'].includes(f.id)) return 'profile';
+  if (['10','13','14','15','19'].includes(f.id)) return 'account';
+  return 'game';
+}
+const cards = $('.cards'), modal = $('dialog'), stage = $('#stage');
+const icon = name => '<svg aria-hidden="true"><use href="#' + name + '"/></svg>';
+const caption = f => [f.id, f.page].join(' · ');
+const selected = new Set();
+let group = 'all', visible = [], opened = [], sequence = [];
+function setTheme(mode){
+  theme=mode;
+  for(const button of $('#themes').children) button.setAttribute('aria-pressed',mode===button.dataset.theme);
+  for(const card of cards.children) {
+    const f=frame(card.dataset.id);
+    const img=card.querySelector('img');
+    if(img.getAttribute('src')!==f.file) img.src=f.file;
+  }
+  $('#sheet').href=mode==='light'?'contact-light.jpg':'contact.jpg';
+  updateSelection();
+}
+function setAddress(hash){
+  try {history.replaceState(null,'',location.href.split('#')[0]+hash)} catch {}
+}
+function gridAddress(){
+  setAddress(theme==='light'?'#light':'');
+}
+for(const button of $('#themes').children) button.onclick=()=>{
+  setTheme(button.dataset.theme);
+  gridAddress();
+};
+for(const button of document.querySelectorAll('[data-screen]'))
+  button.onclick=()=>show([frame(button.dataset.screen)]);
+
+// Keep the thumbnails in the DOM while filtering so they remain cached locally.
+for (const [key,label] of Object.entries(groups)) {
+  const btn = document.createElement('button');
+  const size = data.filter(f => key === 'all' || category(f) === key).length;
+  btn.innerHTML = label + ' <span class="count">' + size + '</span>';
+  btn.dataset.group = key;
+  btn.onclick = () => {group = key; filter()};
+  $('#groups').append(btn);
+}
+for (const f of data) {
+  const card = document.createElement('article');
+  card.className = 'card';
+  card.dataset.id = f.id;
+  card.innerHTML = '<button class="preview"><img loading="lazy" decoding="async" alt=""><span class="magnify">' + icon('magnify') + '</span></button>' +
+    '<div class="caption bar"><div class="badge"></div><div><h2></h2><p class="dim"></p></div><button></button></div>';
+  const open = card.querySelector('.preview');
+  if (Number(f.id) <= 2) open.querySelector('img').loading='eager';
+  if (category(f) === 'mobile') open.classList.add('phone');
+  else open.style.aspectRatio = f.size.replace('×','/');
+  open.setAttribute('aria-label', 'Открыть ' + caption(f));
+  open.onclick = () => show([frame(f.id)]);
+  card.querySelector('.badge').textContent = f.id;
+  card.querySelector('h2').textContent = f.page;
+  card.querySelector('p').textContent = f.note || '';
+  card.querySelector('.caption button').onclick = () => {
+    const current=frame(f.id);
+    if (selected.has(current)) selected.delete(current);
+    else {
+      if (selected.size === 2) selected.delete([...selected][1]);
+      selected.add(current);
+    }
+    updateSelection();
+  };
+  cards.append(card);
+}
+function updateSelection(){
+  for (const card of cards.children) {
+    const id = card.dataset.id, button = card.querySelector('.caption button');
+    const active = selected.has(frame(id));
+    const label = active ? 'Выбрано' : selected.size === 2 ? 'Вместо ' + [...selected][1].id : 'Сравнить';
+    button.setAttribute('aria-pressed',active);
+    button.title = (active ? 'Снять выбор ' : 'Добавить к сравнению ') + id;
+    button.setAttribute('aria-label',button.title);
+    button.innerHTML = icon(active ? 'tick' : 'side') + '<span>' + label + '</span>';
+  }
+  $('#tray').hidden = !selected.size;
+  const names=[...selected].map(f=>f.id+' '+themes[f.theme].toLowerCase());
+  $('#tray p').textContent = selected.size === 1 ? names[0] + ' · Выберите ещё один' : names.join('  +  ');
+  $('#start').disabled = selected.size !== 2;
+}
+function filter(){
+  visible = data.filter(f => group === 'all' || category(f) === group);
+  for(const btn of $('#groups').children) btn.setAttribute('aria-pressed',btn.dataset.group === group);
+  for(const card of cards.children) card.hidden = !visible.some(f=>f.id===card.dataset.id);
+}
+$('#backgrounds').onclick = () => show([frame('04'),frame('05')]);
+$('#clear').onclick = () => {selected.clear();updateSelection()};
+$('#start').onclick = () => show([...selected]);
+
+// Both panes use the same normalized image coordinates and zoom factor.
+let scale = 1, cx = .5, cy = .5;
+const limit = (x,lo,hi) => Math.min(hi,Math.max(lo,x));
+function transform(){
+  for(const canvas of stage.querySelectorAll('.canvas')){
+    const img = canvas.firstElementChild;
+    if (!img.naturalWidth) continue;
+    const w=canvas.clientWidth,h=canvas.clientHeight;
+    const ratio = Math.min(w/img.naturalWidth,h/img.naturalHeight)*scale;
+    const iw=img.naturalWidth*ratio,ih=img.naturalHeight*ratio;
+    const x=Math.max(0,(iw-w)/2), y=Math.max(0,(ih-h)/2);
+    img.style.width=iw+'px';
+    img.style.transform='translate('+limit((.5-cx)*iw,-x,x)+'px,'+limit((.5-cy)*ih,-y,y)+'px)';
+    canvas.classList.toggle('zoom',scale>1);
+  }
+  $('#zoom').textContent = Math.round(scale*100) + '%';
+  $('#minus').disabled = scale <= 1;
+  $('#plus').disabled = scale >= 8;
+}
+function zoomTo(value,canvas,point){
+  const old=scale;
+  scale=limit(value,1,8);
+  if (scale === 1) cx=cy=.5;
+  else if (point) {
+    const box=canvas.getBoundingClientRect(),pic=canvas.firstElementChild.getBoundingClientRect();
+    cx=limit((point.clientX-pic.x-(point.clientX-box.x-box.width/2)*old/scale)/pic.width,0,1);
+    cy=limit((point.clientY-pic.y-(point.clientY-box.y-box.height/2)*old/scale)/pic.height,0,1);
+  }
+  transform();
+}
+function pan(canvas){
+  let start;
+  canvas.onwheel=e=>{
+    e.preventDefault();
+    zoomTo(scale*Math.exp(-e.deltaY*.002),canvas,e);
+  };
+  canvas.onpointerdown=e=>{
+    if(!e.isPrimary || e.button !== 0) return;
+    canvas.setPointerCapture(e.pointerId);
+    const pic=canvas.firstElementChild.getBoundingClientRect(),box=canvas.getBoundingClientRect();
+    start={x:e.clientX,y:e.clientY,cx:(box.x+box.width/2-pic.x)/pic.width,cy:(box.y+box.height/2-pic.y)/pic.height,pic};
+  };
+  canvas.onpointermove=e=>{
+    if(!start || !e.isPrimary || scale===1) return;
+    cx=limit(start.cx-(e.clientX-start.x)/start.pic.width,0,1);
+    cy=limit(start.cy-(e.clientY-start.y)/start.pic.height,0,1);
+    transform();
+  };
+  canvas.onpointerup=e=>{
+    if(!start || !e.isPrimary) return;
+    if(Math.hypot(start.x-e.clientX,start.y-e.clientY)<5) zoomTo(scale===1 ? 2 : 1,canvas,e);
+    start=null;
+  };
+  canvas.onpointercancel=()=>{start=null};
+}
+function fill(select,list,current){
+  select.replaceChildren(...list.map(f=>new Option(caption(f),f.key,false,f===current)));
+}
+function themeButton(button,f,action,single=false){
+  const name=themes[f.theme],label='Сменить тему на '+(f.theme==='dark'?'светлую':'тёмную');
+  button.title=label;
+  button.setAttribute('aria-label',name+' тема. '+label);
+  button.innerHTML=icon(f.theme==='dark'?'moon':'sun')+'<span class="'+(single?'tool-label':'')+'">'+name+'</span>';
+  button.onclick=action;
+}
+function show(frames, preserveZoom=false){
+  const pair=frames.length===2, first=frames[0];
+  opened=frames;
+  const list=visible.some(f=>f.id===first.id)?visible:data;
+  sequence=list.map(f=>frame(f.id,first.theme));
+  if(!modal.open) modal.showModal();
+  setAddress('#'+frames.map(f=>f.key).join('+'));
+  stage.replaceChildren();
+  stage.classList.toggle('pair',pair);
+  for(const id of ['compare','jump','original','prev','next','progress','switchTheme']) $('#'+id).hidden=pair;
+  $('#swap').hidden=!pair;
+  $('#help').textContent=pair ? 'Масштаб и перемещение связаны. Откройте один макет, чтобы рассмотреть его отдельно.' :
+    'Нажмите на изображение, чтобы увеличить. Перетащите для перемещения. Esc закрывает просмотр.';
+  if(!pair){
+    fill($('#jump'),sequence,first);
+    themeButton($('#switchTheme'),first,()=>show([alternate(first)],true),true);
+    $('#progress').textContent=(sequence.indexOf(first)+1)+' / '+sequence.length;
+    $('#original').href=first.file;
+    $('#prev').disabled=$('#next').disabled=sequence.length<2;
+  }
+  for(const [i,f] of frames.entries()){
+    const pane=document.createElement('section');
+    pane.className='pane';
+    pane.innerHTML='<div class="bar"><select></select><button class="themeToggle"></button><button class="square" title="Рассмотреть отдельно">'+icon('magnify')+'</button></div><div class="canvas"><img alt="" draggable="false"></div>';
+    if(pair){
+      const select=pane.querySelector('select');
+      select.setAttribute('aria-label','Макет ' + (i+1));
+      const replacePane=replacement=>show(frames.map((item,k)=>k===i?replacement:item),true);
+      fill(select,data.map(entry=>frame(entry.id,f.theme)).filter(item=>item!==frames[1-i]),f);
+      select.onchange=()=>replacePane(variants.get(select.value));
+      themeButton(pane.querySelector('.themeToggle'),f,()=>{
+        if(alternate(f)===frames[1-i]) show(frames.slice().reverse(),true);
+        else replacePane(alternate(f));
+      });
+      pane.querySelector('.square').onclick=()=>show([f]);
+      pane.querySelector('.square').setAttribute('aria-label','Открыть отдельно ' + f.id);
+    }
+    const img=pane.querySelector('img');
+    img.alt=caption(f)+' · '+themes[f.theme]+' тема';
+    img.onload=transform;
+    img.src=f.file;
+    pan(pane.querySelector('.canvas'));
+    stage.append(pane);
+  }
+  zoomTo(preserveZoom ? scale : 1);
+  $('#close').focus({preventScroll:true});
+}
+function move(delta){
+  if(opened.length===1 && sequence.length>1) show([sequence[(sequence.indexOf(opened[0])+delta+sequence.length)%sequence.length]]);
+}
+$('#jump').onchange=e=>show([variants.get(e.target.value)]);
+$('#swap').onclick=()=>show(opened.slice().reverse(),true);
+$('#prev').onclick=()=>move(-1);
+$('#next').onclick=()=>move(1);
+$('#fit').onclick=()=>zoomTo(1);
+$('#plus').onclick=()=>zoomTo(scale*1.35);
+$('#minus').onclick=()=>zoomTo(scale/1.35);
+$('#native').onclick=()=>{
+  const img=stage.querySelector('img'),box=img.parentNode;
+  zoomTo(Math.max(img.naturalWidth/box.clientWidth,img.naturalHeight/box.clientHeight));
+};
+$('#compare').onclick=()=>show([opened[0],alternate(opened[0])],true);
+function closeViewer(update=true){
+  modal.close();
+  stage.replaceChildren();
+  if(update){
+    if(opened.length===1 && theme!==opened[0].theme) setTheme(opened[0].theme);
+    gridAddress();
+  }
+}
+$('#close').onclick=()=>closeViewer();
+modal.oncancel=e=>{e.preventDefault();closeViewer()};
+window.addEventListener('resize',transform);
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey || e.altKey || e.metaKey || e.target.tagName==='SELECT') return;
+  if(!modal.open) return;
+  const action={ArrowLeft:()=>move(-1),ArrowRight:()=>move(1),'+':()=>zoomTo(scale*1.35),'=':()=>zoomTo(scale*1.35),'-':()=>zoomTo(scale/1.35),'0':()=>zoomTo(1)}[e.key];
+  if(action){e.preventDefault();action()}
+});
+function fromLink(){
+  const frames=location.hash.slice(1).split('+').map(key=>variants.get(key));
+  if(frames.length<=2 && frames.every(Boolean) && frames[0]!==frames[1]) {
+    setTheme(frames[0].theme);
+    show(frames);
+  } else {
+    if(modal.open) closeViewer(false);
+    setTheme(location.hash==='#light'?'light':'dark');
+  }
+}
+filter();
+fromLink();
+window.addEventListener('hashchange',fromLink);
+</script>
+</body>
+</html>
